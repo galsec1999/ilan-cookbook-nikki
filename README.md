@@ -4,4 +4,4 @@
 
 1,000 מתכונים בעברית, מזווה, מתכנן ארוחות ורשימת קניות. הותקן מנגנון PWA; הערות ודירוגים נשמרים בדפדפן בלבד. גרסת השיתוף משתמשת באיורים מקוריים ומקשרת למקורות.
 
-V4: 1,000 recipe images; 998 linked cooking videos, including clearly labeled close variants; 2 unavailable. External media requires Internet.
+V5: 1,000 active recipes, 1,000 distinct linked cooking videos and recipe images, 3,934 guided preparation steps, and 2,010 troubleshooting tips. Close variants labeled; external media requires Internet. Personal notes and drafts stay on the device.
