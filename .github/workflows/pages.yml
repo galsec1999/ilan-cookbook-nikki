@@ -21,7 +21,7 @@ jobs:
       - name: Verify and unpack site
         run: |
           cat archive/part-?? > cookbook.zip
-          echo 'e91d99ad9b108c08e30220f269accef0c375f4a313c05b7192502e7a8a893d60  cookbook.zip' | sha256sum -c -
+          echo '2b20f3da94b4db68eb35443bdf4ee7ab60043012830866a5fec5ab0d82a7ba04  cookbook.zip' | sha256sum -c -
           unzip -q cookbook.zip -d site
           test -s site/index.html
       - uses: actions/configure-pages@v5
@@ -35,8 +35,8 @@ jobs:
           curl -fsSL --retry 8 --retry-all-errors --retry-delay 5 "${{ steps.deploy.outputs.page_url }}" -o public.html
           grep -q 'ספר המתכונים' public.html
           grep -q '"num":1000' public.html
-          grep -q '3e9f24b664803a4e' public.html
+          grep -q '4ff37179bc944847' public.html
           curl -fsSL "${{ steps.deploy.outputs.page_url }}manifest.webmanifest" -o manifest.json
           grep -q 'standalone' manifest.json
           curl -fsSL "${{ steps.deploy.outputs.page_url }}service-worker.js" -o sw.js
-          grep -q '3e9f24b664803a4e' sw.js
+          grep -q '4ff37179bc944847' sw.js
