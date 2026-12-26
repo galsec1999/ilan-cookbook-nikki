@@ -21,7 +21,7 @@ jobs:
       - name: Verify and unpack site
         run: |
           cat archive/part-?? > cookbook.zip
-          echo 'eea7d3a144f654453d8cecde024273747ce4cef8104afb6aacf95871642e48ab  cookbook.zip' | sha256sum -c -
+          echo 'bae6070c6e5b71146cddbe63981596e6149caef5e99dda0c954277a740e0a779  cookbook.zip' | sha256sum -c -
           unzip -q cookbook.zip -d site
           test -s site/index.html
       - uses: actions/configure-pages@v5
@@ -33,5 +33,8 @@ jobs:
       - name: Check public cookbook
         run: |
           curl -fsSL --retry 8 --retry-all-errors --retry-delay 5 "${{ steps.deploy.outputs.page_url }}" -o public.html
-          grep -q 'המטבח של אילן' public.html
-          grep -q '"num":440' public.html
+          grep -q 'ספר המתכונים' public.html
+          grep -q '"num":600' public.html
+          grep -q '8e4974f058d656de' public.html
+          curl -fsSL "${{ steps.deploy.outputs.page_url }}manifest.webmanifest" -o manifest.json
+          grep -q 'standalone' manifest.json
